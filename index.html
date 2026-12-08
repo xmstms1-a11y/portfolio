@@ -11,22 +11,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#ffffff}
+body{margin:0;background:#000000}
 a{color:#222222;text-decoration:none;transition:color .2s ease}
 a:hover{color:#222222;text-decoration:none}
 .inv a{color:#ffffff}
 .inv a:hover{color:#9c9c9c}
+[data-modal-panel] a{color:#222222}
 .inline-link{color:#5f9cdc;text-decoration:underline}
 .more-btn{transition:background .2s ease,color .2s ease}
-.more-btn:hover{background:#222222 !important;color:#ffffff !important}
+.more-btn:hover{background:#ffffff !important;color:#000000 !important}
 </style>
 <style>html,body{height:auto}</style>
 </head>
 <body>
-<div style="font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif; color: #222222; background: #ffffff; font-weight: 500; font-size: 18px; line-height: 1.6; min-height: 100%">
+<div style="font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif; color: #ffffff; background: #000000; font-weight: 500; font-size: 18px; line-height: 1.6; min-height: 100%">
 
-  <section id="top" data-slide class="inv" style="position: relative; height: 100vh; min-height: 640px; max-height: 1080px; overflow: hidden; background: #000000; color: #ffffff">
-    <video src="media/showreel.mp4" poster="media/showreel-poster.jpg" autoplay muted loop playsinline aria-label="쇼릴 영상" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block"></video>
+  <div aria-hidden="true" style="position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 0; overflow: hidden; background: #000000">
+    <video src="media/showreel.mp4" poster="media/showreel-poster.jpg" autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
+  </div>
+
+  <section id="top" data-slide class="inv" style="position: relative; height: 100vh; min-height: 640px; max-height: 1080px; overflow: hidden; z-index: 1; color: #ffffff">
     <div aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.45)"></div>
     <header style="position: absolute; top: 0; left: 0; right: 0; z-index: 2">
       <div style="max-width: 1200px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
@@ -46,7 +50,8 @@ a:hover{color:#222222;text-decoration:none}
     <a href="#about" style="position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.24em">SCROLL<span aria-hidden="true" style="display: block; width: 1px; height: 40px; background: #ffffff"></span></a>
   </section>
 
-  <section id="about" data-slide aria-label="소개" style="min-height: min(100vh, 1080px); display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid #222222">
+  <div class="inv" style="position: relative; z-index: 1; color: #ffffff; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px)">
+  <section id="about" data-slide aria-label="소개" style="border-bottom: 1px solid #9c9c9c">
     <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 100px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 60px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
       <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em">ABOUT</p>
@@ -54,19 +59,19 @@ a:hover{color:#222222;text-decoration:none}
       <p style="margin: 0; font-size: 18px; line-height: 1.6">다큐멘터리, 생중계, 행사, 사내 영상까지 — 기획부터 촬영, 편집까지 직접 만듭니다.</p>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px">
-      <div style="display: flex; flex-direction: column; gap: 4px; border-left: 1px solid #222222; padding-left: 20px">
+      <div style="display: flex; flex-direction: column; gap: 4px; border-left: 1px solid #9c9c9c; padding-left: 20px">
         <strong style="font-size: 34px; font-weight: 900; line-height: 1.3">6년</strong>
         <span style="font-size: 16px">방송 · 기업 영상 경력</span>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 4px; border-left: 1px solid #222222; padding-left: 20px">
+      <div style="display: flex; flex-direction: column; gap: 4px; border-left: 1px solid #9c9c9c; padding-left: 20px">
         <strong style="font-size: 34px; font-weight: 900; line-height: 1.3">4곳</strong>
         <span style="font-size: 16px">SBS JIBS · 아일랜드스토리 · LG전자 · EBS</span>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 4px; border-left: 1px solid #222222; padding-left: 20px">
+      <div style="display: flex; flex-direction: column; gap: 4px; border-left: 1px solid #9c9c9c; padding-left: 20px">
         <strong style="font-size: 34px; font-weight: 900; line-height: 1.3">3회</strong>
         <span style="font-size: 16px">영상 공모전 수상</span>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 4px; border-left: 1px solid #222222; padding-left: 20px">
+      <div style="display: flex; flex-direction: column; gap: 4px; border-left: 1px solid #9c9c9c; padding-left: 20px">
         <strong style="font-size: 34px; font-weight: 900; line-height: 1.3">6종</strong>
         <span style="font-size: 16px">자격증 · 드론 1종 준비 중</span>
       </div>
@@ -74,48 +79,134 @@ a:hover{color:#222222;text-decoration:none}
     </div>
   </section>
 
-  <section id="works" data-slide style="min-height: min(100vh, 1080px); display: flex; flex-direction: column; justify-content: center">
-    <div style="width: 100%; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 60px 24px; display: flex; flex-direction: column; gap: 40px">
+  <section id="works" data-slide >
+    <div style="width: 100%; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 100px 24px; display: flex; flex-direction: column; gap: 46px">
       <div style="display: flex; flex-direction: column; gap: 8px">
         <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em">WORKS</p>
         <h2 style="margin: 0; font-size: 34px; line-height: 1.3; font-weight: 900">대표 작업물</h2>
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px 24px">
         <article style="display: flex; flex-direction: column; gap: 12px">
-          <div role="img" aria-label="작업물 01 썸네일 자리 (임시)" style="aspect-ratio: 16 / 9; background: #0b0b0b; display: flex; align-items: center; justify-content: center">
+          <div role="img" aria-label="작업물 01 썸네일 자리 (임시)" style="aspect-ratio: 16 / 9; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.3); box-sizing: border-box; display: flex; align-items: center; justify-content: center">
             <span style="font-size: 14px; font-weight: 700; color: #9c9c9c">[썸네일 01]</span>
           </div>
-          <div style="display: flex; flex-wrap: wrap; font-size: 14px; font-weight: 700"><span>01</span><span style="border-left: 1px solid #222222; margin-left: 7px; padding-left: 7px">사내 홍보영상</span></div>
+          <div style="display: flex; flex-wrap: wrap; font-size: 14px; font-weight: 700"><span>01</span><span style="border-left: 1px solid #9c9c9c; margin-left: 7px; padding-left: 7px">사내 홍보영상</span></div>
           <h3 style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 700">LG전자 — 일하는 방식의 변화</h3>
           <p style="margin: 0; font-size: 16px; line-height: 1.5">[역할 · 사용 장비]</p>
         </article>
         <article style="display: flex; flex-direction: column; gap: 12px">
-          <div role="img" aria-label="작업물 02 썸네일 자리 (임시)" style="aspect-ratio: 16 / 9; background: #0b0b0b; display: flex; align-items: center; justify-content: center">
+          <div role="img" aria-label="작업물 02 썸네일 자리 (임시)" style="aspect-ratio: 16 / 9; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.3); box-sizing: border-box; display: flex; align-items: center; justify-content: center">
             <span style="font-size: 14px; font-weight: 700; color: #9c9c9c">[썸네일 02]</span>
           </div>
-          <div style="display: flex; flex-wrap: wrap; font-size: 14px; font-weight: 700"><span>02</span><span style="border-left: 1px solid #222222; margin-left: 7px; padding-left: 7px">Sketch</span></div>
+          <div style="display: flex; flex-wrap: wrap; font-size: 14px; font-weight: 700"><span>02</span><span style="border-left: 1px solid #9c9c9c; margin-left: 7px; padding-left: 7px">Sketch</span></div>
           <h3 style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 700">LG전자 DX Tech Fair</h3>
           <p style="margin: 0; font-size: 16px; line-height: 1.5">[역할 · 사용 장비]</p>
         </article>
         <article style="display: flex; flex-direction: column; gap: 12px">
-          <div role="img" aria-label="작업물 03 썸네일 자리 (임시)" style="aspect-ratio: 16 / 9; background: #0b0b0b; display: flex; align-items: center; justify-content: center">
+          <div role="img" aria-label="작업물 03 썸네일 자리 (임시)" style="aspect-ratio: 16 / 9; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.3); box-sizing: border-box; display: flex; align-items: center; justify-content: center">
             <span style="font-size: 14px; font-weight: 700; color: #9c9c9c">[썸네일 03]</span>
           </div>
-          <div style="display: flex; flex-wrap: wrap; font-size: 14px; font-weight: 700"><span>03</span><span style="border-left: 1px solid #222222; margin-left: 7px; padding-left: 7px">Art</span></div>
+          <div style="display: flex; flex-wrap: wrap; font-size: 14px; font-weight: 700"><span>03</span><span style="border-left: 1px solid #9c9c9c; margin-left: 7px; padding-left: 7px">Art</span></div>
           <h3 style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 700">KANA — 섬 MV</h3>
           <p style="margin: 0; font-size: 16px; line-height: 1.5">[역할 · 사용 장비]</p>
         </article>
         <article style="display: flex; flex-direction: column; gap: 12px">
-          <div role="img" aria-label="작업물 04 썸네일 자리 (임시)" style="aspect-ratio: 16 / 9; background: #0b0b0b; display: flex; align-items: center; justify-content: center">
+          <div role="img" aria-label="작업물 04 썸네일 자리 (임시)" style="aspect-ratio: 16 / 9; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.3); box-sizing: border-box; display: flex; align-items: center; justify-content: center">
             <span style="font-size: 14px; font-weight: 700; color: #9c9c9c">[썸네일 04]</span>
           </div>
-          <div style="display: flex; flex-wrap: wrap; font-size: 14px; font-weight: 700"><span>04</span><span style="border-left: 1px solid #222222; margin-left: 7px; padding-left: 7px">Documentary</span></div>
+          <div style="display: flex; flex-wrap: wrap; font-size: 14px; font-weight: 700"><span>04</span><span style="border-left: 1px solid #9c9c9c; margin-left: 7px; padding-left: 7px">Documentary</span></div>
           <h3 style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 700">용천동굴을 만나다</h3>
           <p style="margin: 0; font-size: 16px; line-height: 1.5">[역할 · 사용 장비]</p>
         </article>
       </div>
-      <button type="button" class="more-btn" data-open-more style="align-self: center; min-height: 48px; padding: 12px 30px; border: 1px solid #222222; border-radius: 0; background: #ffffff; color: #222222; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">작업 영상 더보기 +</button>
+      <button type="button" class="more-btn" data-open-more style="align-self: center; min-height: 48px; padding: 12px 30px; border: 1px solid #9c9c9c; border-radius: 0; background: transparent; color: #ffffff; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">작업 영상 더보기 +</button>
     </div>
+  </section>
+
+  <section id="career" data-slide style="border-top: 1px solid #9c9c9c">
+    <div style="width: 100%; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 100px 24px; display: flex; flex-direction: column; gap: 46px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em">CAREER</p>
+        <h2 style="margin: 0; font-size: 34px; line-height: 1.3; font-weight: 900">경력</h2>
+        <p style="margin: 0; font-size: 16px; line-height: 1.5">상세 내용은 업데이트 준비 중입니다.</p>
+      </div>
+      <ol aria-hidden="true" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; filter: blur(8px); user-select: none; pointer-events: none">
+        <li style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 18px 0; border-top: 1px solid #9c9c9c">
+          <span style="flex: 0 0 200px; font-size: 16px; font-weight: 700">○○○○ ○ ○○</span>
+          <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 4px">
+            <h3 style="margin: 0; font-size: 24px; line-height: 1.4; font-weight: 700">○○○ ○○○○</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.5">○○○○ ○○○○ ○ ○○ ○○○ ○○ ○○</p>
+          </div>
+        </li>
+        <li style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 18px 0; border-top: 1px solid #9c9c9c">
+          <span style="flex: 0 0 200px; font-size: 16px; font-weight: 700">○○○○</span>
+          <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 4px">
+            <h3 style="margin: 0; font-size: 24px; line-height: 1.4; font-weight: 700">○○○○</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.5">○○ ○○ ○○ ○ ○○ ○○○○○ ○○ ○○○○ ○○○○</p>
+          </div>
+        </li>
+        <li style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 18px 0; border-top: 1px solid #9c9c9c">
+          <span style="flex: 0 0 200px; font-size: 16px; font-weight: 700">○○○○</span>
+          <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 4px">
+            <h3 style="margin: 0; font-size: 24px; line-height: 1.4; font-weight: 700">○○○○○○○</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.5">○○○ ○○○</p>
+          </div>
+        </li>
+        <li style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 18px 0; border-top: 1px solid #9c9c9c; border-bottom: 1px solid #9c9c9c">
+          <span style="flex: 0 0 200px; font-size: 16px; font-weight: 700">○○○○</span>
+          <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 4px">
+            <h3 style="margin: 0; font-size: 24px; line-height: 1.4; font-weight: 700">○○○ ○○○○</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.5">○○○ ○○○</p>
+          </div>
+        </li>
+      </ol>
+
+      <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px 24px; padding-top: 14px; filter: blur(8px); user-select: none; pointer-events: none">
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <h3 style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 700">○○</h3>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.5">
+            <li style="border-left: 1px solid #9c9c9c; padding-left: 12px">○○○ ○○○○ ○○ ○○○ ○○○ ○○○</li>
+            <li style="border-left: 1px solid #9c9c9c; padding-left: 12px">○○ ○○○○○ ○○ ○○○ ○○</li>
+            <li style="border-left: 1px solid #9c9c9c; padding-left: 12px">○○○○ ○○ ○○ ○○○ ○○</li>
+          </ul>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <h3 style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 700">○○</h3>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.5">
+            <li style="border-left: 1px solid #9c9c9c; padding-left: 12px">○○○○○○○○○○○○ ○ ○○○ ○○</li>
+            <li style="border-left: 1px solid #9c9c9c; padding-left: 12px">○○○○○○○○○○ ○○ ○ ○○ ○○ ○</li>
+            <li style="border-left: 1px solid #9c9c9c; padding-left: 12px">○○ ○○ ○ ○○○ ○○ ○ ○○○○ ○○○○</li>
+          </ul>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <h3 style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 700">○○</h3>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.5">
+            <li style="border-left: 1px solid #9c9c9c; padding-left: 12px">○○○○○○○ ○○ ○○○○○</li>
+            <li style="border-left: 1px solid #9c9c9c; padding-left: 12px">○○○○○○○○○ ○○○ ○○ ○ ○○ ○</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" data-slide class="inv" style="background: #0b0b0b; color: #ffffff">
+    <div style="width: 100%; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 100px 24px 60px; display: flex; flex-direction: column; gap: 46px">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; color: #9c9c9c">CONTACT</p>
+        <h2 style="margin: 0; font-size: 34px; line-height: 1.3; font-weight: 900">함께 만들 영상이 있다면 연락 주세요.</h2>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; font-size: 18px; font-weight: 700">
+        <a href="mailto:you@example.com" style="padding-right: 20px">[이메일 주소]</a>
+        <span style="border-left: 1px solid #ffffff; padding: 0 20px">[연락처]</span>
+        <a href="#top" style="border-left: 1px solid #ffffff; padding-left: 20px">[포트폴리오 PDF]</a>
+      </div>
+      <p style="margin: 0; padding-top: 30px; border-top: 1px solid #9c9c9c; font-family: Dotum, '돋움', 'Noto Sans KR', sans-serif; font-size: 12px; line-height: 1.5; color: #9c9c9c">© 2026 성훈. All rights reserved.</p>
+    </div>
+  </section>
+
+  </div>
+
+  <!-- 더보기 팝업: 블러 영역 밖에 두어야 화면 기준으로 고정됨 -->
     <div id="more-wrap" hidden>
       <div data-modal role="dialog" aria-modal="true" aria-labelledby="more-title" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
         <button type="button" aria-label="닫기" data-close-more style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; padding: 0; background: rgba(0, 0, 0, 0.75); cursor: pointer"></button>
@@ -182,89 +273,6 @@ a:hover{color:#222222;text-decoration:none}
         </div>
       </div>
     </div>
-  </section>
-
-  <section id="career" data-slide style="min-height: min(100vh, 1080px); display: flex; flex-direction: column; justify-content: center; border-top: 1px solid #222222">
-    <div style="width: 100%; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 60px 24px; display: flex; flex-direction: column; gap: 30px">
-      <div style="display: flex; flex-direction: column; gap: 8px">
-        <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em">CAREER</p>
-        <h2 style="margin: 0; font-size: 34px; line-height: 1.3; font-weight: 900">경력</h2>
-        <p style="margin: 0; font-size: 16px; line-height: 1.5">상세 내용은 업데이트 준비 중입니다.</p>
-      </div>
-      <ol aria-hidden="true" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; filter: blur(8px); user-select: none; pointer-events: none">
-        <li style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 18px 0; border-top: 1px solid #222222">
-          <span style="flex: 0 0 200px; font-size: 16px; font-weight: 700">○○○○ ○ ○○</span>
-          <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 4px">
-            <h3 style="margin: 0; font-size: 24px; line-height: 1.4; font-weight: 700">○○○ ○○○○</h3>
-            <p style="margin: 0; font-size: 16px; line-height: 1.5">○○○○ ○○○○ ○ ○○ ○○○ ○○ ○○</p>
-          </div>
-        </li>
-        <li style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 18px 0; border-top: 1px solid #222222">
-          <span style="flex: 0 0 200px; font-size: 16px; font-weight: 700">○○○○</span>
-          <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 4px">
-            <h3 style="margin: 0; font-size: 24px; line-height: 1.4; font-weight: 700">○○○○</h3>
-            <p style="margin: 0; font-size: 16px; line-height: 1.5">○○ ○○ ○○ ○ ○○ ○○○○○ ○○ ○○○○ ○○○○</p>
-          </div>
-        </li>
-        <li style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 18px 0; border-top: 1px solid #222222">
-          <span style="flex: 0 0 200px; font-size: 16px; font-weight: 700">○○○○</span>
-          <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 4px">
-            <h3 style="margin: 0; font-size: 24px; line-height: 1.4; font-weight: 700">○○○○○○○</h3>
-            <p style="margin: 0; font-size: 16px; line-height: 1.5">○○○ ○○○</p>
-          </div>
-        </li>
-        <li style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 18px 0; border-top: 1px solid #222222; border-bottom: 1px solid #222222">
-          <span style="flex: 0 0 200px; font-size: 16px; font-weight: 700">○○○○</span>
-          <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 4px">
-            <h3 style="margin: 0; font-size: 24px; line-height: 1.4; font-weight: 700">○○○ ○○○○</h3>
-            <p style="margin: 0; font-size: 16px; line-height: 1.5">○○○ ○○○</p>
-          </div>
-        </li>
-      </ol>
-
-      <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px 24px; padding-top: 14px; filter: blur(8px); user-select: none; pointer-events: none">
-        <div style="display: flex; flex-direction: column; gap: 14px">
-          <h3 style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 700">○○</h3>
-          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.5">
-            <li style="border-left: 1px solid #222222; padding-left: 12px">○○○ ○○○○ ○○ ○○○ ○○○ ○○○</li>
-            <li style="border-left: 1px solid #222222; padding-left: 12px">○○ ○○○○○ ○○ ○○○ ○○</li>
-            <li style="border-left: 1px solid #222222; padding-left: 12px">○○○○ ○○ ○○ ○○○ ○○</li>
-          </ul>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 14px">
-          <h3 style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 700">○○</h3>
-          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.5">
-            <li style="border-left: 1px solid #222222; padding-left: 12px">○○○○○○○○○○○○ ○ ○○○ ○○</li>
-            <li style="border-left: 1px solid #222222; padding-left: 12px">○○○○○○○○○○ ○○ ○ ○○ ○○ ○</li>
-            <li style="border-left: 1px solid #222222; padding-left: 12px">○○ ○○ ○ ○○○ ○○ ○ ○○○○ ○○○○</li>
-          </ul>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 14px">
-          <h3 style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 700">○○</h3>
-          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.5">
-            <li style="border-left: 1px solid #222222; padding-left: 12px">○○○○○○○ ○○ ○○○○○</li>
-            <li style="border-left: 1px solid #222222; padding-left: 12px">○○○○○○○○○ ○○○ ○○ ○ ○○ ○</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" data-slide class="inv" style="min-height: min(100vh, 1080px); display: flex; flex-direction: column; justify-content: center; background: #0b0b0b; color: #ffffff">
-    <div style="width: 100%; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 100px 24px 60px; display: flex; flex-direction: column; gap: 46px">
-      <div style="display: flex; flex-direction: column; gap: 14px">
-        <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; color: #9c9c9c">CONTACT</p>
-        <h2 style="margin: 0; font-size: 34px; line-height: 1.3; font-weight: 900">함께 만들 영상이 있다면 연락 주세요.</h2>
-      </div>
-      <div style="display: flex; flex-wrap: wrap; font-size: 18px; font-weight: 700">
-        <a href="mailto:you@example.com" style="padding-right: 20px">[이메일 주소]</a>
-        <span style="border-left: 1px solid #ffffff; padding: 0 20px">[연락처]</span>
-        <a href="#top" style="border-left: 1px solid #ffffff; padding-left: 20px">[포트폴리오 PDF]</a>
-      </div>
-      <p style="margin: 0; padding-top: 30px; border-top: 1px solid #9c9c9c; font-family: Dotum, '돋움', 'Noto Sans KR', sans-serif; font-size: 12px; line-height: 1.5; color: #9c9c9c">© 2026 성훈. All rights reserved.</p>
-    </div>
-  </section>
-
 </div>
 <script>
 (function () {
@@ -319,39 +327,33 @@ var ctx = {};
     raf = requestAnimationFrame(tick);
   };
   var modalOpen = function () { var m = document.querySelector('[data-modal]'); return !!(m && m.getClientRects().length); };
+  var heroH = function () { var h = document.getElementById('top'); return h ? h.offsetHeight : window.innerHeight; };
   ctx._onWheel = function (e) {
     if (modalOpen()) { if (!(e.target && e.target.closest && e.target.closest('[data-modal-panel]'))) e.preventDefault(); return; }
     if (e.ctrlKey || !canScroll()) return;
-    e.preventDefault();
-    e.stopPropagation();
+    var H = heroH(), y = se.scrollTop, dy = e.deltaY;
     pointerInside = true;
     lastWheel = performance.now();
-    if (busy || Math.abs(e.deltaY) < 4) return;
-    move(e.deltaY > 0 ? 1 : -1);
-  };
-  var move = function (dir) {
-    var y = se.scrollTop, st = stops(), next;
-    if (dir > 0) {
-      for (var i = 0; i < st.length; i++) if (st[i] > y + 4) { next = st[i]; break; }
-    } else {
-      for (var j = st.length - 1; j >= 0; j--) if (st[j] < y - 4) { next = st[j]; break; }
+    if (busy) { if (y < H + 40) e.preventDefault(); return; }
+    if (y < H - 4) {
+      e.preventDefault();
+      if (Math.abs(dy) < 4) return;
+      go(dy > 0 ? H : 0);
+      return;
     }
-    if (next !== undefined) go(next);
+    if (y <= H + 4 && dy < -4) { e.preventDefault(); go(0); }
   };
   ctx._onKey = function (e) {
     if (modalOpen()) { if (e.key === 'Escape') { var c = document.querySelector('[data-close-more]'); if (c) c.click(); } return; }
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || !canScroll()) return;
     var t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    var k = e.key, dir = 0;
-    if (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) dir = 1;
-    else if (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) dir = -1;
-    else if (k === 'Home') { e.preventDefault(); if (!busy) go(0); return; }
-    else if (k === 'End') { e.preventDefault(); if (!busy) go(maxScroll()); return; }
-    if (!dir) return;
-    e.preventDefault();
-    if (busy || e.repeat) return;
-    move(dir);
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(t.tagName))) return;
+    var k = e.key, H = heroH(), y = se.scrollTop;
+    var down = k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey);
+    var up = k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey);
+    if (busy && (down || up) && y < H + 40) { e.preventDefault(); return; }
+    if (down && y < H - 4) { e.preventDefault(); if (!e.repeat) go(H); }
+    else if (up && y > 0 && y <= H + 4) { e.preventDefault(); if (!e.repeat) go(0); }
   };
   ctx._onScroll = function () {};
   ctx._onClick = function (e) {
