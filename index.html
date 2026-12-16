@@ -29,7 +29,6 @@ a:hover{color:#222222;text-decoration:none}
 .work-card:hover h3{text-decoration:underline}
 @keyframes bts-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .bts-track{animation:bts-scroll 80s linear infinite}
-.bts-track:has(img:hover){animation-play-state:paused}
 .bts-track img{filter:grayscale(0.85) brightness(0.9);transition:filter .4s ease}
 .bts-track img:hover{filter:none}
 @media (prefers-reduced-motion: reduce){.bts-track{animation:none}}
@@ -771,6 +770,24 @@ var ctx = {};
     if (t && t.closest && t.closest('[data-open-more]')) setTimeout(function () { applyFilter('all'); }, 30);
   };
   document.addEventListener('click', ctx._onFilter);
+  var btTrack = document.querySelector('.bts-track'), btRaf = null;
+  var btTween = function (to) {
+    if (!btTrack || !btTrack.getAnimations) return;
+    var anim = btTrack.getAnimations()[0];
+    if (!anim) return;
+    if (btRaf) cancelAnimationFrame(btRaf);
+    var from = anim.playbackRate, t0 = performance.now(), D = to === 0 ? 700 : 900;
+    var step = function (now) {
+      var k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+      anim.playbackRate = from + (to - from) * e;
+      btRaf = k < 1 ? requestAnimationFrame(step) : null;
+    };
+    btRaf = requestAnimationFrame(step);
+  };
+  ctx._btIn = function () { btTween(0); };
+  ctx._btOut = function () { btTween(1); };
+  ctx._btBox = btTrack ? btTrack.parentElement : null;
+  if (ctx._btBox) { ctx._btBox.addEventListener('mouseenter', ctx._btIn); ctx._btBox.addEventListener('mouseleave', ctx._btOut); }
   ctx._stop = function () { if (raf !== null) cancelAnimationFrame(raf); raf = null; };
 
 var wrap = document.getElementById('more-wrap'), opener = null;
