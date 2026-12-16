@@ -45,6 +45,38 @@ a:hover{color:#222222;text-decoration:none}
 .inline-link{color:#5f9cdc;text-decoration:underline}
 .more-btn{transition:background .2s ease,color .2s ease}
 .more-btn:hover{background:#ffffff !important;color:#000000 !important}
+.wd{position:fixed;top:0;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;color:#ffffff;font-weight:500}
+.wd-bg{position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer}
+.wd-panel{position:relative;width:100%;max-width:min(1280px, calc(380px + (100vh - 52px) * 1.18));max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);box-sizing:border-box;background:#0b0b0b;border:1px solid rgba(255,255,255,0.12)}
+.wd-info{display:flex;flex-direction:column;gap:36px;padding:56px 40px 40px;box-sizing:border-box;border-right:1px solid rgba(255,255,255,0.12)}
+.wd-eyebrow{margin:0;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:0.16em;color:#d4d4d4}
+.wd-eyebrow i{display:block;width:24px;height:1px}
+.wd-title{margin:0;font-size:34px;line-height:1.3;font-weight:900;letter-spacing:-0.02em;word-break:keep-all}
+.wd-src{margin:0;font-size:15px;font-weight:700;color:#9c9c9c}
+.wd-dl{margin:0;display:flex;flex-direction:column}
+.wd-dl>div{padding:20px 0;border-top:1px solid rgba(255,255,255,0.12)}
+.wd-dl dt{font-size:13px;font-weight:700;letter-spacing:0.08em;color:#9c9c9c}
+.wd-dl dd{margin:8px 0 0;font-size:16px;line-height:1.65;word-break:keep-all}
+.wd-dl ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.wd-dl li{position:relative;padding-left:16px}
+.wd-dl li::before{content:"";position:absolute;left:0;top:0.82em;width:8px;height:1px;background:#9c9c9c}
+.wd-ph{color:#6f6f6f}
+.wd-yt{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;box-sizing:border-box;border:1px solid #9c9c9c;color:#ffffff !important;font-size:15px;font-weight:700;transition:background .2s ease,color .2s ease}
+.wd-yt:hover{background:#ffffff;color:#000000 !important}
+.wd-media{display:flex;flex-direction:column;justify-content:center;gap:2px;background:#000000}
+.wd-player{position:relative;aspect-ratio:16/9;overflow:hidden;background:#111111}
+.wd-player img,.wd-player iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:block;object-fit:cover}
+.wd-player img{filter:brightness(0.72);transition:filter .4s ease,transform .8s ease}
+.wd-play{position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.wd-play svg{position:relative;transition:transform .25s ease}
+.wd-play:hover svg,.wd-play:focus-visible svg{transform:scale(1.1)}
+.wd-player:hover img{filter:brightness(0.9);transform:scale(1.02)}
+.wd-stills{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.wd-stills img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.wd-close{position:absolute;top:14px;right:14px;z-index:3;width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid rgba(255,255,255,0.3);border-radius:0;background:rgba(0,0,0,0.55);cursor:pointer;transition:background .2s ease}
+.wd-close:hover{background:rgba(0,0,0,0.85)}
+@media (max-height:800px) and (min-width:900px){.wd-info{padding:40px 36px 32px;gap:26px}.wd-dl>div{padding:15px 0}.wd-title{font-size:30px}}
+@media (max-width:899px){.wd{padding:0}.wd-panel{max-height:100vh;height:100%;grid-template-columns:minmax(0,1fr);align-content:start;border:0}.wd-media{order:-1}.wd-info{padding:28px 24px 40px;gap:28px;border-right:0}.wd-title{font-size:28px}}
 </style>
 <style>html,body{height:auto}</style>
 </head>
@@ -146,7 +178,7 @@ a:hover{color:#222222;text-decoration:none}
         <h2 style="margin: 0; font-size: 40px; line-height: 1.3; font-weight: 900; letter-spacing: -0.02em; word-break: keep-all">대표 작업물</h2>
       </div>
       <div class="works-grid">
-        <a class="work-card" href="https://www.youtube.com/watch?v=YaS-KJiF6wA" target="_blank" rel="noopener" aria-label="KANA — 섬 — 유튜브에서 보기" style="display: flex; flex-direction: column; gap: 12px; color: #ffffff">
+        <a class="work-card" data-work="kana" href="https://www.youtube.com/watch?v=YaS-KJiF6wA" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="KANA — 섬 — 상세 정보 보기" style="display: flex; flex-direction: column; gap: 12px; color: #ffffff">
           <div class="thumb" style="position: relative; aspect-ratio: 16 / 9; overflow: hidden; background-color: #161616; background-image: url('https://i.ytimg.com/vi/YaS-KJiF6wA/hqdefault.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center">
             <svg class="play" width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(0, 0, 0, 0.45)" stroke="#ffffff" stroke-width="1.5"></circle><path d="M27 21 L44 32 L27 43 Z" fill="#ffffff"></path></svg>
           </div>
@@ -154,7 +186,7 @@ a:hover{color:#222222;text-decoration:none}
           <h3 style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 700; word-break: keep-all">KANA — 섬</h3>
           <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #d4d4d4">뮤직비디오 · 연출·촬영</p>
         </a>
-        <a class="work-card" href="https://www.youtube.com/watch?v=iyk_P_3KG24" target="_blank" rel="noopener" aria-label="다큐프라임 「아이의 시간」 — 유튜브에서 보기" style="display: flex; flex-direction: column; gap: 12px; color: #ffffff">
+        <a class="work-card" data-work="idol" href="https://www.youtube.com/watch?v=iyk_P_3KG24" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="다큐프라임 「아이의 시간」 — 상세 정보 보기" style="display: flex; flex-direction: column; gap: 12px; color: #ffffff">
           <div class="thumb" style="position: relative; aspect-ratio: 16 / 9; overflow: hidden; background-color: #161616; background-image: url('https://i.ytimg.com/vi/iyk_P_3KG24/hqdefault.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center">
             <svg class="play" width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(0, 0, 0, 0.45)" stroke="#ffffff" stroke-width="1.5"></circle><path d="M27 21 L44 32 L27 43 Z" fill="#ffffff"></path></svg>
           </div>
@@ -162,7 +194,7 @@ a:hover{color:#222222;text-decoration:none}
           <h3 style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 700; word-break: keep-all">다큐프라임 「아이의 시간」</h3>
           <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #d4d4d4">다큐멘터리 · 촬영팀</p>
         </a>
-        <a class="work-card" href="https://www.youtube.com/watch?v=_jc0b7jMOqE" target="_blank" rel="noopener" aria-label="HE DX Tech Fair — 유튜브에서 보기" style="display: flex; flex-direction: column; gap: 12px; color: #ffffff">
+        <a class="work-card" data-work="techfair" href="https://www.youtube.com/watch?v=_jc0b7jMOqE" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="HE DX Tech Fair — 상세 정보 보기" style="display: flex; flex-direction: column; gap: 12px; color: #ffffff">
           <div class="thumb" style="position: relative; aspect-ratio: 16 / 9; overflow: hidden; background-color: #161616; background-image: url('https://i.ytimg.com/vi/_jc0b7jMOqE/hqdefault.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center">
             <svg class="play" width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(0, 0, 0, 0.45)" stroke="#ffffff" stroke-width="1.5"></circle><path d="M27 21 L44 32 L27 43 Z" fill="#ffffff"></path></svg>
           </div>
@@ -170,7 +202,7 @@ a:hover{color:#222222;text-decoration:none}
           <h3 style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 700; word-break: keep-all">HE DX Tech Fair</h3>
           <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #d4d4d4">행사 스케치 · 기획·촬영·편집</p>
         </a>
-        <a class="work-card" href="https://www.youtube.com/watch?v=rVDfcKzkyVU" target="_blank" rel="noopener" aria-label="2024 HE 제품체험 로드쇼 — 유튜브에서 보기" style="display: flex; flex-direction: column; gap: 12px; color: #ffffff">
+        <a class="work-card" data-work="roadshow" href="https://www.youtube.com/watch?v=rVDfcKzkyVU" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="2024 HE 제품체험 로드쇼 — 상세 정보 보기" style="display: flex; flex-direction: column; gap: 12px; color: #ffffff">
           <div class="thumb" style="position: relative; aspect-ratio: 16 / 9; overflow: hidden; background-color: #161616; background-image: url('https://i.ytimg.com/vi/rVDfcKzkyVU/hqdefault.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center">
             <svg class="play" width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(0, 0, 0, 0.45)" stroke="#ffffff" stroke-width="1.5"></circle><path d="M27 21 L44 32 L27 43 Z" fill="#ffffff"></path></svg>
           </div>
@@ -698,7 +730,7 @@ var ctx = {};
     };
     raf = requestAnimationFrame(tick);
   };
-  var modalOpen = function () { var m = document.querySelector('[data-modal]'); return !!(m && m.getClientRects().length); };
+  var modalOpen = function () { var ms = document.querySelectorAll('[data-modal]'); for (var i = 0; i < ms.length; i++) if (ms[i].getClientRects().length) return true; return false; };
   var heroH = function () { var h = document.getElementById('top'); return h ? h.offsetHeight : window.innerHeight; };
   ctx._onWheel = function (e) {
     if (modalOpen()) { if (!(e.target && e.target.closest && e.target.closest('[data-modal-panel]'))) e.preventDefault(); return; }
@@ -788,6 +820,99 @@ var ctx = {};
   ctx._btOut = function () { btTween(1); };
   ctx._btBox = btTrack ? btTrack.parentElement : null;
   if (ctx._btBox) { ctx._btBox.addEventListener('mouseenter', ctx._btIn); ctx._btBox.addEventListener('mouseleave', ctx._btOut); }
+  var WD = {
+    kana: { cat: '뮤직비디오', src: '졸업작품', title: 'KANA — 섬', yt: 'YaS-KJiF6wA', period: '3주', roles: ['콘텐츠 기획 · 구성안 제작 · 인터뷰 섭외, 촬영 일정 조율', '카메라 촬영 및 조명 세팅', '컷 편집, 모션 그래픽 제작 및 마스터링'], gear: 'Sony FX3', poster: 'media/works/kana-1.jpg', stills: ['media/works/kana-2.jpg', 'media/works/kana-3.jpg'] },
+    idol: { cat: '다큐멘터리', src: 'EBS 다큐프라임', title: '다큐프라임 「아이의 시간」', yt: 'iyk_P_3KG24', roles: ['촬영팀 (촬영보조)'] },
+    techfair: { cat: '행사 스케치', src: 'LG전자', title: 'HE DX Tech Fair', yt: '_jc0b7jMOqE', roles: ['기획 · 촬영 · 편집'] },
+    roadshow: { cat: '유튜브 콘텐츠', src: 'LG전자', title: '2024 HE 제품체험 로드쇼', yt: 'rVDfcKzkyVU', roles: ['기획 · 촬영 · 편집'] }
+  };
+  var h = function (tag, attrs, kids) {
+    var el = document.createElement(tag), k;
+    if (attrs) for (k in attrs) { if (k === 'text') el.textContent = attrs[k]; else if (k === 'style') el.style.cssText = attrs[k]; else el.setAttribute(k, attrs[k]); }
+    if (kids) for (var i = 0; i < kids.length; i++) if (kids[i]) el.appendChild(kids[i]);
+    return el;
+  };
+  var svgEl = function (w, inner) {
+    var NS = 'http://www.w3.org/2000/svg', sv = document.createElementNS(NS, 'svg');
+    sv.setAttribute('width', w); sv.setAttribute('height', w); sv.setAttribute('viewBox', inner === 'x' ? '0 0 20 20' : '0 0 64 64'); sv.setAttribute('fill', 'none'); sv.setAttribute('aria-hidden', 'true');
+    var add = function (t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); sv.appendChild(e); };
+    if (inner === 'x') add('path', { d: 'M3 3 L17 17 M17 3 L3 17', stroke: '#ffffff', 'stroke-width': '1.5' });
+    else { add('circle', { cx: '32', cy: '32', r: '30', fill: 'rgba(0, 0, 0, 0.45)', stroke: '#ffffff', 'stroke-width': '1.5' }); add('path', { d: 'M27 21 L44 32 L27 43 Z', fill: '#ffffff' }); }
+    return sv;
+  };
+  var wdEl = null, wdOpener = null;
+  var wdClose = function () {
+    if (!wdEl) return;
+    var el = wdEl, op = wdOpener; wdEl = null; wdOpener = null;
+    var done = function () { if (el.parentNode) el.parentNode.removeChild(el); };
+    if (reduce || !el.animate) done(); else el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-in' }).onfinish = done;
+    if (op && op.focus) op.focus();
+  };
+  var wdOpen = function (key, opener) {
+    var d = WD[key]; if (!d) return;
+    if (wdEl) wdClose();
+    var accEl = document.querySelector('#works p span[aria-hidden]');
+    var acc = accEl ? getComputedStyle(accEl).backgroundColor : '#bd6b4a';
+    var field = function (label, val, ph) {
+      var dd;
+      if (Array.isArray(val)) dd = h('dd', null, [h('ul', null, val.map(function (r) { return h('li', { text: r }); }))]);
+      else dd = h('dd', val ? { text: val } : { text: ph, class: 'wd-ph' });
+      return h('div', null, [h('dt', { text: label }), dd]);
+    };
+    var img = h('img', { src: d.poster || ('https://i.ytimg.com/vi/' + d.yt + '/maxresdefault.jpg'), alt: '' });
+    if (!d.poster) img.addEventListener('error', function () { if (img.src.indexOf('hqdefault') < 0) img.src = 'https://i.ytimg.com/vi/' + d.yt + '/hqdefault.jpg'; else img.style.visibility = 'hidden'; });
+    var play = h('button', { type: 'button', class: 'wd-play', 'aria-label': d.title + ' 영상 재생' }, [svgEl(88)]);
+    var player = h('div', { class: 'wd-player' }, [img, play]);
+    play.addEventListener('click', function () {
+      var f = h('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + d.yt + '?autoplay=1&rel=0&playsinline=1', title: d.title, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: '' });
+      player.innerHTML = ''; player.appendChild(f); f.focus();
+    });
+    var stills = d.stills && d.stills.length ? h('div', { class: 'wd-stills' }, d.stills.map(function (u) { return h('img', { src: u, alt: d.title + ' 스틸컷', loading: 'lazy' }); })) : null;
+    var tid = 'wd-title-' + key;
+    var closeBtn = h('button', { type: 'button', class: 'wd-close', 'aria-label': '닫기' }, [svgEl(18, 'x')]);
+    var panel = h('div', { class: 'wd-panel', 'data-modal-panel': '' }, [
+      closeBtn,
+      h('div', { class: 'wd-info' }, [
+        h('div', { style: 'display: flex; flex-direction: column; gap: 14px' }, [
+          h('p', { class: 'wd-eyebrow' }, [h('i', { 'aria-hidden': 'true', style: 'background: ' + acc }), document.createTextNode(d.cat)]),
+          h('h2', { class: 'wd-title', id: tid, text: d.title }),
+          h('p', { class: 'wd-src', text: d.src })
+        ]),
+        h('dl', { class: 'wd-dl' }, [field('작업기간', d.period, '[작업기간]'), field('담당 업무', d.roles), field('사용 장비', d.gear, '[사용 장비]')]),
+        h('a', { class: 'wd-yt', href: 'https://www.youtube.com/watch?v=' + d.yt, target: '_blank', rel: 'noopener', text: 'YouTube에서 보기 ↗' })
+      ]),
+      h('div', { class: 'wd-media' }, [player, stills])
+    ]);
+    var bg = h('button', { type: 'button', class: 'wd-bg', 'aria-label': '닫기', tabindex: '-1' });
+    wdEl = h('div', { class: 'wd', 'data-modal': '', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': tid }, [bg, panel]);
+    bg.addEventListener('click', wdClose); closeBtn.addEventListener('click', wdClose);
+    document.body.appendChild(wdEl);
+    wdOpener = opener;
+    if (!reduce && wdEl.animate) {
+      wdEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+      panel.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 380, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
+    }
+    closeBtn.focus({ preventScroll: true });
+  };
+  ctx._wdClick = function (e) {
+    var c = e.target && e.target.closest ? e.target.closest('[data-work]') : null;
+    if (!c || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); wdOpen(c.getAttribute('data-work'), c);
+  };
+  ctx._wdKey = function (e) {
+    if (!wdEl) return;
+    if (e.key === 'Escape') { e.preventDefault(); wdClose(); return; }
+    if (e.key === 'Tab') {
+      var f = wdEl.querySelectorAll('.wd-panel button, .wd-panel a[href], .wd-panel iframe');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  };
+  ctx._wdKill = function () { if (wdEl && wdEl.parentNode) wdEl.parentNode.removeChild(wdEl); wdEl = null; };
+  document.addEventListener('click', ctx._wdClick);
+  document.addEventListener('keydown', ctx._wdKey);
   ctx._stop = function () { if (raf !== null) cancelAnimationFrame(raf); raf = null; };
 
 var wrap = document.getElementById('more-wrap'), opener = null;
