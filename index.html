@@ -42,6 +42,8 @@ a:hover{color:#222222;text-decoration:none}
 .side-nav a{color:#bdbdbd !important;position:relative;transition:color .2s ease}
 .side-nav a:hover,.side-nav a[aria-current="true"]{color:#ffffff !important}
 .side-nav a[aria-current="true"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:#bd6b4a}
+.side-nav a::after{content:attr(data-label);position:absolute;right:calc(100% + 10px);top:50%;transform:translate(6px,-50%);padding:4px 9px;background:rgba(0,0,0,0.8);border:1px solid rgba(255,255,255,0.2);color:#ffffff;font-size:11px;font-weight:500;letter-spacing:0.1em;line-height:1.4;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.side-nav a:hover::after,.side-nav a:focus-visible::after{opacity:1;transform:translate(0,-50%)}
 .inline-link{color:#5f9cdc;text-decoration:underline}
 .more-btn{transition:background .2s ease,color .2s ease}
 .more-btn:hover{background:#ffffff !important;color:#000000 !important}
@@ -298,11 +300,11 @@ a:hover{color:#222222;text-decoration:none}
 
   </div>
 
-  <nav aria-label="주요 메뉴" class="inv side-nav" style="position: fixed; right: 24px; bottom: 24px; z-index: 40; display: flex; flex-direction: column; min-width: 92px; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.2); font-size: 12px; font-weight: 500; letter-spacing: 0.1em">
-    <a href="#about" style="display: flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 14px; box-sizing: border-box">About</a>
-    <a href="#works" style="display: flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 14px; box-sizing: border-box; border-top: 1px solid rgba(255, 255, 255, 0.3)">Works</a>
-    <a href="#career" style="display: flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 14px; box-sizing: border-box; border-top: 1px solid rgba(255, 255, 255, 0.3)">Career</a>
-    <a href="#contact" style="display: flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 14px; box-sizing: border-box; border-top: 1px solid rgba(255, 255, 255, 0.3)">Contact</a>
+  <nav aria-label="주요 메뉴" class="inv side-nav" style="position: fixed; right: 20px; bottom: 20px; z-index: 40; display: flex; flex-direction: column; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.2)">
+    <a href="#about" aria-label="About" data-label="About" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 30px; box-sizing: border-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"></path></svg></a>
+    <a href="#works" aria-label="Works" data-label="Works" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 30px; box-sizing: border-box; border-top: 1px solid rgba(255, 255, 255, 0.18)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"></rect><path d="M10 9.2 L15 12 L10 14.8 Z" fill="currentColor" stroke="none"></path></svg></a>
+    <a href="#career" aria-label="Career" data-label="Career" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 30px; box-sizing: border-box; border-top: 1px solid rgba(255, 255, 255, 0.18)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5"></rect><path d="M9 7.5 V4.5 H15 V7.5 M3 12.5 H21"></path></svg></a>
+    <a href="#contact" aria-label="Contact" data-label="Contact" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 30px; box-sizing: border-box; border-top: 1px solid rgba(255, 255, 255, 0.18)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13"></rect><path d="M3.5 6.5 L12 13 L20.5 6.5"></path></svg></a>
   </nav>
 
   <!-- 더보기 팝업: 블러 영역 밖에 두어야 화면 기준으로 고정됨 -->
@@ -781,6 +783,8 @@ var ctx = {};
   ctx._onSpy = function () {
     var ids = ['about', 'works', 'career', 'contact'], line = window.innerHeight * 0.4, cur = '';
     for (var i = 0; i < ids.length; i++) { var el = document.getElementById(ids[i]); if (el && el.getBoundingClientRect().top <= line) cur = ids[i]; }
+    var sc = document.scrollingElement || document.documentElement;
+    if (cur && sc.scrollTop >= sc.scrollHeight - window.innerHeight - 4) cur = ids[ids.length - 1];
     var links = document.querySelectorAll('.side-nav a');
     for (var j = 0; j < links.length; j++) { if (cur && links[j].getAttribute('href') === '#' + cur) links[j].setAttribute('aria-current', 'true'); else links[j].removeAttribute('aria-current'); }
   };
