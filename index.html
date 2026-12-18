@@ -47,6 +47,25 @@ a:hover{color:#222222;text-decoration:none}
 .inline-link{color:#5f9cdc;text-decoration:underline}
 .more-btn{transition:background .2s ease,color .2s ease}
 .more-btn:hover{background:#ffffff !important;color:#000000 !important}
+.co-grid{list-style:none;margin:22px 0 0;padding:0;flex:1 1 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(84px,1fr);gap:1px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.14)}
+.co-tile{display:flex;align-items:center;justify-content:center;padding:0 20px;background:rgba(10,10,10,0.6);color:#d4d4d4;font-size:15px;font-weight:700;letter-spacing:0.02em;text-align:center;word-break:keep-all;transition:color .25s ease}
+.co-tile img{display:block;max-width:100%;max-height:30px;width:auto;height:auto;filter:brightness(0) invert(1);opacity:0.78;transition:opacity .25s ease}
+.co-tile:hover{color:#ffffff}.co-tile:hover img{opacity:1}
+.sk-group{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+.sk-head{margin:0;font-size:12px;font-weight:700;letter-spacing:0.2em;color:#9c9c9c}
+.sk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.sk-row{display:grid;grid-template-columns:128px minmax(0,1fr);align-items:center;gap:16px;font-size:14px;line-height:1.4;color:#ffffff}
+.sk-track{position:relative;display:block;height:4px;background:rgba(255,255,255,0.14);overflow:hidden}
+.sk-fill{position:absolute;left:0;top:0;bottom:0;background:#ffffff;transform:scaleX(0);transform-origin:left center;transition:transform 1.1s cubic-bezier(0.2,0.7,0.2,1)}
+.sk-on .sk-fill{transform:none}
+.sk-on .sk-row:nth-child(2) .sk-fill{transition-delay:.08s}.sk-on .sk-row:nth-child(3) .sk-fill{transition-delay:.16s}.sk-on .sk-row:nth-child(4) .sk-fill{transition-delay:.24s}.sk-on .sk-row:nth-child(5) .sk-fill{transition-delay:.32s}
+.ai-row{display:grid;grid-template-columns:128px minmax(0,1fr);align-items:start;gap:16px}
+.ai-label{display:flex;flex-direction:column;gap:2px;padding-top:5px;font-size:14px;line-height:1.4;color:#ffffff}
+.ai-label small{font-size:12px;color:#9c9c9c}
+.ai-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ai-chips li{padding:5px 12px;border:1px solid rgba(255,255,255,0.28);font-size:13px;line-height:1.4;color:#ffffff;white-space:nowrap}
+@media (prefers-reduced-motion: reduce){.sk-fill{transition:none}}
+@media (max-width:520px){.sk-row,.ai-row{grid-template-columns:116px minmax(0,1fr);gap:12px}.sk-row,.ai-label{font-size:13px}.co-grid{grid-auto-rows:72px}}
 .wd{position:fixed;top:0;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;color:#ffffff;font-weight:500}
 .wd-bg{position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer}
 .wd-panel{position:relative;width:100%;max-width:min(1280px, calc(380px + (100vh - 52px) * 1.18));max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);box-sizing:border-box;background:#0b0b0b;border:1px solid rgba(255,255,255,0.12)}
@@ -121,19 +140,18 @@ a:hover{color:#222222;text-decoration:none}
           <figcaption style="position: absolute; right: 0; bottom: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: #d4d4d4">ON SET · EBS ENG</figcaption>
         </figure>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px">
-        <div style="display: flex; flex-direction: column; gap: 6px; padding: 24px 20px 0 0; border-top: 1px solid #9c9c9c"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d4d4d4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; margin-bottom: 18px"><rect x="2.5" y="6.5" width="13.5" height="11"></rect><path d="M16 10.5 L21.5 7.5 V16.5 L16 13.5"></path></svg><strong style="font-size: 56px; line-height: 1; font-weight: 900; letter-spacing: -0.04em">6<span style="font-size: 20px; font-weight: 700; letter-spacing: 0; margin-left: 4px">년</span></strong>
+      <div class="stats2" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 64px; align-items: stretch">
+        <div style="display: flex; flex-direction: column; gap: 6px; padding: 28px 48px 0 0; border-top: 1px solid #9c9c9c; position: relative; min-width: 0"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d4d4d4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; top: 28px; right: 0; display: block"><rect x="2.5" y="6.5" width="13.5" height="11"></rect><path d="M16 10.5 L21.5 7.5 V16.5 L16 13.5"></path></svg><strong style="font-size: 56px; line-height: 1; font-weight: 900; letter-spacing: -0.04em">6<span style="font-size: 20px; font-weight: 700; letter-spacing: 0; margin-left: 4px">년</span></strong>
           <span style="font-size: 14px; line-height: 1.5; color: #d4d4d4; word-break: keep-all">영상제작 경력</span>
+          <ul class="co-grid" aria-label="근무 기업"><li data-logo="lg" class="co-tile"><span>LG전자</span></li><li data-logo="ebs" class="co-tile"><span>EBS</span></li><li data-logo="jibs" class="co-tile"><span>SBS JIBS</span></li><li data-logo="island" class="co-tile"><span>아일랜드스토리</span></li></ul>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 6px; padding: 24px 20px 0 0; border-top: 1px solid #9c9c9c"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d4d4d4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; margin-bottom: 18px"><rect x="2.5" y="7" width="19" height="13"></rect><path d="M8.5 7 V4 H15.5 V7 M2.5 12.5 H21.5"></path></svg><strong style="font-size: 56px; line-height: 1; font-weight: 900; letter-spacing: -0.04em">4<span style="font-size: 20px; font-weight: 700; letter-spacing: 0; margin-left: 4px">곳</span></strong>
-          <span style="font-size: 14px; line-height: 1.5; color: #d4d4d4; word-break: keep-all">LG전자 · EBS · SBS JIBS · 아일랜드스토리</span>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 6px; padding: 24px 20px 0 0; border-top: 1px solid #9c9c9c">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d4d4d4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; margin-bottom: 18px"><path d="M7 4 H17 V9 A5 5 0 0 1 7 9 Z"></path><path d="M7 6 H4 V7 A3 3 0 0 0 7 10 M17 6 H20 V7 A3 3 0 0 1 17 10"></path><path d="M12 14 V20 M8 20.5 H16"></path></svg><strong style="font-size: 56px; line-height: 1; font-weight: 900; letter-spacing: -0.04em">3<span style="font-size: 20px; font-weight: 700; letter-spacing: 0; margin-left: 4px">회</span></strong>
-          <span style="font-size: 14px; line-height: 1.5; color: #d4d4d4; word-break: keep-all">영상 공모전 수상</span>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 6px; padding: 24px 20px 0 0; border-top: 1px solid #9c9c9c"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d4d4d4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; margin-bottom: 18px"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 13.8 L7 21.5 L12 18.8 L17 21.5 L15.5 13.8"></path></svg><strong style="font-size: 56px; line-height: 1; font-weight: 900; letter-spacing: -0.04em">6<span style="font-size: 20px; font-weight: 700; letter-spacing: 0; margin-left: 4px">종</span></strong>
-          <span style="font-size: 14px; line-height: 1.5; color: #d4d4d4; word-break: keep-all">자격증 보유</span>
+        <div class="sk-box" style="display: flex; flex-direction: column; gap: 6px; padding: 28px 48px 0 0; border-top: 1px solid #9c9c9c; position: relative; min-width: 0"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d4d4d4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; top: 28px; right: 0; display: block"><rect x="3" y="4.5" width="18" height="12"></rect><path d="M8 20 H16 M12 16.5 V20"></path></svg><strong style="display: flex; align-items: flex-end; height: 56px; font-size: 36px; line-height: 1; font-weight: 900; letter-spacing: -0.03em; padding-bottom: 2px; box-sizing: border-box">Tools</strong>
+          <span style="font-size: 14px; line-height: 1.5; color: #d4d4d4; word-break: keep-all">사용 툴 · AI</span>
+          <div class="sk-group"><p class="sk-head">SOFTWARE</p><ul class="sk-list" aria-label="소프트웨어 숙련도"><li class="sk-row"><span>Premiere Pro</span><span class="sk-track" aria-hidden="true"><span class="sk-fill" style="width: 93%"></span></span></li><li class="sk-row"><span>After Effects</span><span class="sk-track" aria-hidden="true"><span class="sk-fill" style="width: 75%"></span></span></li><li class="sk-row"><span>Photoshop</span><span class="sk-track" aria-hidden="true"><span class="sk-fill" style="width: 85%"></span></span></li><li class="sk-row"><span>Final Cut Pro</span><span class="sk-track" aria-hidden="true"><span class="sk-fill" style="width: 93%"></span></span></li><li class="sk-row"><span>DaVinci Resolve</span><span class="sk-track" aria-hidden="true"><span class="sk-fill" style="width: 75%"></span></span></li></ul></div>
+          <div class="sk-group"><p class="sk-head">AI</p>
+            <div class="ai-row"><span class="ai-label">대화 모델</span><ul class="ai-chips"><li>Claude</li><li>Gemini</li><li>GPT</li></ul></div>
+            <div class="ai-row"><span class="ai-label">영상 모델<small>Higgsfield</small></span><ul class="ai-chips"><li>Seedance 2.5</li><li>Kling 4.0</li><li>Veo 3.1</li><li>Cinema Studio 4.0</li></ul></div>
+          </div>
         </div>
       </div>
     </div>
@@ -915,6 +933,14 @@ var ctx = {};
     }
   };
   ctx._wdKill = function () { if (wdEl && wdEl.parentNode) wdEl.parentNode.removeChild(wdEl); wdEl = null; };
+  var skBox = document.querySelector('.sk-box');
+  if (skBox) {
+    if (reduce || !('IntersectionObserver' in window)) skBox.classList.add('sk-on');
+    else {
+      ctx._skIO = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('sk-on'); self_skIO && self_skIO.disconnect(); } }); }, { threshold: 0.35 });
+      var self_skIO = ctx._skIO; ctx._skIO.observe(skBox);
+    }
+  }
   document.addEventListener('click', ctx._wdClick);
   document.addEventListener('keydown', ctx._wdKey);
   ctx._stop = function () { if (raf !== null) cancelAnimationFrame(raf); raf = null; };
