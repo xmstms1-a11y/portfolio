@@ -47,10 +47,19 @@ a:hover{color:#222222;text-decoration:none}
 .inline-link{color:#5f9cdc;text-decoration:underline}
 .more-btn{transition:background .2s ease,color .2s ease}
 .more-btn:hover{background:#ffffff !important;color:#000000 !important}
-.co-grid{list-style:none;margin:36px 0 0;padding:0;flex:1 1 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(64px,1fr);gap:24px 40px;align-items:center}
-.co-tile{display:flex;align-items:center;justify-content:flex-start;min-height:36px;padding:0;background:none;color:#d4d4d4;font-size:15px;font-weight:700;letter-spacing:0.02em;text-align:center;word-break:keep-all;transition:color .25s ease}
+.co-grid{list-style:none;margin:0;padding:0;flex:1 1 auto;display:flex;flex-direction:column;border-bottom:1px solid rgba(255,255,255,0.14)}
+.co-fill{flex:1 1 auto}
+.co-groups{flex:1 1 auto;display:flex;flex-direction:column;gap:24px}
+.co-group{flex:1 1 auto;display:flex;flex-direction:column;gap:10px;min-width:0}
+.co-group:first-child{flex-grow:2}
+.co-label{margin:0;font-size:12px;font-weight:500;color:#9c9c9c}
+.co-info{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:14px;line-height:1.6}
+.co-info b{font-weight:700;color:#ffffff}
+.co-info span{color:#d4d4d4;word-break:keep-all}
+.co-info span+b{margin-top:8px}
+.co-tile{flex:1 1 auto;display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:20px;padding:18px 0;box-sizing:border-box;border-top:1px solid rgba(255,255,255,0.14)}
 .co-tile img{display:block;width:auto;max-width:100%;opacity:0.82;transition:opacity .25s ease}
-.co-tile:hover{color:#ffffff}.co-tile:hover img{opacity:1}
+.co-tile:hover img{opacity:1}
 .sk-group{display:flex;flex-direction:column;gap:14px;margin-top:22px}
 .sk-head{margin:0;font-size:12px;font-weight:700;letter-spacing:0.2em;color:#9c9c9c}
 .sk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
@@ -63,10 +72,14 @@ a:hover{color:#222222;text-decoration:none}
 .ai-label{display:flex;flex-direction:column;gap:2px;padding-top:5px;font-size:14px;line-height:1.4;color:#ffffff}
 .ai-label small{font-size:12px;color:#9c9c9c}
 .ai-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ai-sub{margin:4px 0 0;font-size:12px;font-weight:500;color:#9c9c9c}.ai-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ai-item{display:grid;grid-template-columns:156px minmax(0,1fr);align-items:baseline;gap:16px;padding:11px 0;border-top:1px solid rgba(255,255,255,0.1);font-size:14px;line-height:1.5}
+.ai-item:last-child{border-bottom:1px solid rgba(255,255,255,0.1)}
+.ai-name{font-weight:700;color:#ffffff}.ai-use{color:#d4d4d4;word-break:keep-all}.ai-use.ph{color:#8a8a8a}
 .ai-chips li{padding:5px 12px;border:1px solid rgba(255,255,255,0.28);font-size:13px;line-height:1.4;color:#ffffff;white-space:nowrap}
 @media (prefers-reduced-motion: reduce){.sk-fill{transition:none}}
 .sk-name{display:flex;align-items:center;gap:10px;min-width:0}.sk-name img{display:block;flex:none;width:20px;height:20px}
-@media (max-width:520px){.sk-row,.ai-row{grid-template-columns:140px minmax(0,1fr);gap:12px}.sk-row,.ai-label{font-size:13px}.co-grid{grid-auto-rows:72px}}
+@media (max-width:520px){.sk-row,.ai-row{grid-template-columns:140px minmax(0,1fr);gap:12px}.sk-row,.ai-label{font-size:13px}.ai-item{grid-template-columns:140px minmax(0,1fr);gap:12px;font-size:13px}.co-tile{grid-template-columns:84px minmax(0,1fr);gap:16px}.co-info{font-size:13px}}
 .wd{position:fixed;top:0;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;color:#ffffff;font-weight:500}
 .wd-bg{position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer}
 .wd-panel{position:relative;width:100%;max-width:min(1280px, calc(380px + (100vh - 52px) * 1.18));max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);box-sizing:border-box;background:#0b0b0b;border:1px solid rgba(255,255,255,0.12)}
@@ -142,16 +155,16 @@ a:hover{color:#222222;text-decoration:none}
         </figure>
       </div>
       <div class="stats2" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 64px; align-items: stretch">
-        <div style="display: flex; flex-direction: column; gap: 6px; padding: 28px 48px 0 0; border-top: 1px solid #9c9c9c; position: relative; min-width: 0"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d4d4d4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; top: 28px; right: 0; display: block"><rect x="2.5" y="6.5" width="13.5" height="11"></rect><path d="M16 10.5 L21.5 7.5 V16.5 L16 13.5"></path></svg><strong style="font-size: 56px; line-height: 1; font-weight: 900; letter-spacing: -0.04em">6<span style="font-size: 20px; font-weight: 700; letter-spacing: 0; margin-left: 4px">년</span></strong>
-          <span style="font-size: 14px; line-height: 1.5; color: #d4d4d4; word-break: keep-all">영상제작 경력</span>
-          <ul class="co-grid" aria-label="근무 기업"><li data-logo="lg" class="co-tile"><img src="media/logos/lg.png" alt="LG전자" width="58" height="26" style="height: 26px"></li><li data-logo="ebs" class="co-tile"><img src="media/logos/ebs.png" alt="EBS" width="74" height="24" style="height: 24px"></li><li data-logo="jibs" class="co-tile"><img src="media/logos/jibs.png" alt="SBS JIBS 제주방송" width="64" height="28" style="height: 28px"></li><li data-logo="island" class="co-tile"><img src="media/logos/island.png" alt="아일랜드스토리" width="52" height="40" style="height: 40px"></li></ul>
+        <div style="display: flex; flex-direction: column; gap: 6px; padding: 28px 48px 0 0; border-top: 1px solid #9c9c9c; position: relative; min-width: 0"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d4d4d4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; top: 28px; right: 0; display: block"><path d="M3.5 20.5 V5 H13.5 V20.5 M13.5 9.5 H20.5 V20.5 M2 20.5 H22 M7 8.5 H10 M7 12 H10 M7 15.5 H10 M16.5 13 H17.5 M16.5 16.5 H17.5"></path></svg><strong style="font-size: 56px; line-height: 1; font-weight: 900; letter-spacing: -0.04em">Companies</strong>
+          <span style="font-size: 14px; line-height: 1.5; color: #d4d4d4; word-break: keep-all">함께한 방송국 · 기업 · 프로덕션</span>
+          <div class="sk-group co-fill"><div class="co-groups"><div class="co-group"><p class="co-label">방송국</p><ul class="co-grid" aria-label="방송국"><li data-logo="ebs" class="co-tile"><img src="media/logos/ebs.png" alt="EBS" width="74" height="24" style="height: 24px"><div class="co-info"><b>촬영팀</b><span>다큐프라임 「아이의 시간」 · 시대목격 · 서장훈의 이웃집 백만장자 시즌2 · 스페이스 공감 · 헬로루키 · 명의</span></div></li><li data-logo="jibs" class="co-tile"><img src="media/logos/jibs.png" alt="SBS JIBS 제주방송" width="64" height="28" style="height: 28px"><div class="co-info"><b>FD</b><span>삼다수다 · 삼다 카페로드</span></div></li></ul></div><div class="co-group"><p class="co-label">기업</p><ul class="co-grid one" aria-label="기업"><li data-logo="lg" class="co-tile"><img src="media/logos/lg.png" alt="LG전자" width="58" height="26" style="height: 26px"><div class="co-info"><b>기획·촬영·편집</b><span>HE DX Tech Fair · 2024 HE 제품체험 로드쇼 · 락희뉴스 · 풍문으로 들었소</span></div></li></ul></div><div class="co-group"><p class="co-label">프로덕션</p><ul class="co-grid one" aria-label="프로덕션"><li data-logo="island" class="co-tile"><img src="media/logos/island.png" alt="아일랜드스토리" width="52" height="40" style="height: 40px"><div class="co-info"><b>기획·촬영·편집</b><span>2021 실패 박람회 in 제주 · 푸른바이킹 쉐어링 · 낭만 부자</span><b>촬영</b><span>용천동굴을 만나다 · 안예은 — 용천동굴</span></div></li></ul></div></div></div>
         </div>
-        <div class="sk-box" style="display: flex; flex-direction: column; gap: 6px; padding: 28px 48px 0 0; border-top: 1px solid #9c9c9c; position: relative; min-width: 0"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d4d4d4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; top: 28px; right: 0; display: block"><rect x="3" y="4.5" width="18" height="12"></rect><path d="M8 20 H16 M12 16.5 V20"></path></svg><strong style="display: flex; align-items: flex-end; height: 56px; font-size: 36px; line-height: 1; font-weight: 900; letter-spacing: -0.03em; padding-bottom: 2px; box-sizing: border-box">Tools</strong>
+        <div class="sk-box" style="display: flex; flex-direction: column; gap: 6px; padding: 28px 48px 0 0; border-top: 1px solid #9c9c9c; position: relative; min-width: 0"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d4d4d4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; top: 28px; right: 0; display: block"><rect x="3" y="4.5" width="18" height="12"></rect><path d="M8 20 H16 M12 16.5 V20"></path></svg><strong style="font-size: 56px; line-height: 1; font-weight: 900; letter-spacing: -0.04em">Tools</strong>
           <span style="font-size: 14px; line-height: 1.5; color: #d4d4d4; word-break: keep-all">사용 툴 · AI</span>
           <div class="sk-group"><p class="sk-head">SOFTWARE</p><ul class="sk-list" aria-label="소프트웨어 숙련도"><li class="sk-row"><span class="sk-name"><img src="media/tools/premiere.svg" alt="" width="20" height="20">Premiere Pro</span><span class="sk-track" aria-hidden="true"><span class="sk-fill" style="width: 93%"></span></span></li><li class="sk-row"><span class="sk-name"><img src="media/tools/aftereffects.svg" alt="" width="20" height="20">After Effects</span><span class="sk-track" aria-hidden="true"><span class="sk-fill" style="width: 75%"></span></span></li><li class="sk-row"><span class="sk-name"><img src="media/tools/photoshop.svg" alt="" width="20" height="20">Photoshop</span><span class="sk-track" aria-hidden="true"><span class="sk-fill" style="width: 85%"></span></span></li><li class="sk-row"><span class="sk-name"><img src="media/tools/finalcut.png" alt="" width="20" height="20">Final Cut Pro</span><span class="sk-track" aria-hidden="true"><span class="sk-fill" style="width: 93%"></span></span></li><li class="sk-row"><span class="sk-name"><img src="media/tools/davinci.png" alt="" width="20" height="20">DaVinci Resolve</span><span class="sk-track" aria-hidden="true"><span class="sk-fill" style="width: 75%"></span></span></li></ul></div>
           <div class="sk-group"><p class="sk-head">AI</p>
-            <div class="ai-row"><span class="ai-label">대화 모델</span><ul class="ai-chips"><li>Claude</li><li>Gemini</li><li>GPT</li></ul></div>
-            <div class="ai-row"><span class="ai-label">영상 모델<small>Higgsfield</small></span><ul class="ai-chips"><li>Seedance 2.5</li><li>Kling 4.0</li><li>Veo 3.1</li><li>Cinema Studio 4.0</li></ul></div>
+            <p class="ai-sub">대화 모델</p><ul class="ai-list" aria-label="대화 모델별 용도"><li class="ai-item"><span class="ai-name">Claude</span><span class="ai-use ph">[맡기는 작업]</span></li><li class="ai-item"><span class="ai-name">Gemini</span><span class="ai-use ph">[맡기는 작업]</span></li><li class="ai-item"><span class="ai-name">GPT</span><span class="ai-use ph">[맡기는 작업]</span></li></ul>
+            <p class="ai-sub">영상 모델 · Higgsfield</p><ul class="ai-list" aria-label="영상 모델별 용도"><li class="ai-item"><span class="ai-name">Seedance 2.5</span><span class="ai-use ph">[맡기는 작업]</span></li><li class="ai-item"><span class="ai-name">Kling 4.0</span><span class="ai-use ph">[맡기는 작업]</span></li><li class="ai-item"><span class="ai-name">Veo 3.1</span><span class="ai-use ph">[맡기는 작업]</span></li><li class="ai-item"><span class="ai-name">Cinema Studio 4.0</span><span class="ai-use ph">[맡기는 작업]</span></li></ul>
           </div>
         </div>
       </div>
