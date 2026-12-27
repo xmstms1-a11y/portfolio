@@ -49,6 +49,15 @@ a:hover{color:#222222;text-decoration:none}
 .wave path{animation:wave-flow 5s linear infinite}
 @keyframes wave-flow{to{transform:translateX(150px)}}
 @media (prefers-reduced-motion: reduce){.wave path{animation:none}}
+.cue{position:absolute;left:50%;bottom:calc(100% + 2px);display:flex;flex-direction:column;align-items:center;gap:12px;min-width:88px;padding-top:12px;transform:translateX(-50%);font-size:12px;line-height:1.4;font-weight:700;letter-spacing:0.28em;color:#ffffff}
+.cue-t{padding-left:0.28em}
+.cue-l{position:relative;display:block;width:2px;height:clamp(28px,7vh,64px);overflow:hidden;background:rgba(255,255,255,0.28)}
+.cue-l::after{content:"";position:absolute;left:0;top:0;width:100%;height:60%;background:linear-gradient(180deg,rgba(255,255,255,0),#ffffff 60%);animation:cue-drop 1.8s cubic-bezier(0.5,0.1,0.5,0.9) infinite}
+@keyframes cue-drop{0%{transform:translateY(-100%)}100%{transform:translateY(170%)}}
+.cue-t{transition:transform .3s ease}a:hover>.cue .cue-t{transform:translateY(4px)}
+@media (max-height:760px){.cue{gap:8px;padding-top:8px}.cue-l{height:28px}}
+@media (max-width:599px){.hero-line{gap:14px !important;padding-right:84px !important}}
+@media (prefers-reduced-motion: reduce){.cue-l::after{animation:none;height:100%}.cue-t{transition:none}}
 .works-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 32px}
 @media (max-width:767px){.works-grid{gap:40px 20px}}
 @media (max-width:599px){.works-grid{grid-template-columns:minmax(0,1fr)}}
@@ -207,9 +216,10 @@ a:hover{color:#222222;text-decoration:none}
       <h1 style="margin: 0; font-size: clamp(56px, 9vw, 148px); line-height: 0.95; font-weight: 900; letter-spacing: -0.045em">Video that<br>creates <span class="tex-copper" style="color: #bd6b4a">value.</span></h1>
       <p style="margin: 24px 0 0; font-size: 18px; line-height: 1.6; font-weight: 500; color: #d4d4d4; word-break: keep-all">가치와 성과를 만들어내는 영상제작자, <strong style="font-weight: 700; color: #ffffff">변성훈</strong></p>
     </div>
-    <a href="#about" aria-label="아래로 스크롤" style="position: absolute; left: 0; right: 0; bottom: 36px; z-index: 2; display: flex; align-items: center; gap: 24px; width: 100%; max-width: 1248px; margin: 0 auto; padding: 0 136px 0 24px; box-sizing: border-box; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; color: #d4d4d4">
+    <a class="hero-line" href="#about" aria-label="아래로 스크롤" style="position: absolute; left: 0; right: 0; bottom: 36px; z-index: 2; display: flex; align-items: center; gap: 24px; width: 100%; max-width: 1248px; margin: 0 auto; padding: 0 136px 0 24px; box-sizing: border-box; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; color: #d4d4d4">
+      <span class="cue" aria-hidden="true"><span class="cue-t">SCROLL</span><span class="cue-l"></span></span>
       <span>1999</span>
-      <svg class="wave" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true" style="flex: 1 1 auto; min-width: 0; width: 100%; height: 24px; overflow: hidden"><path d="M-150 12 Q -112.5 2 -75.0 12 Q -37.5 22 0.0 12 Q 37.5 2 75.0 12 Q 112.5 22 150.0 12 Q 187.5 2 225.0 12 Q 262.5 22 300.0 12 Q 337.5 2 375.0 12 Q 412.5 22 450.0 12 Q 487.5 2 525.0 12 Q 562.5 22 600.0 12 Q 637.5 2 675.0 12 Q 712.5 22 750.0 12 Q 787.5 2 825.0 12 Q 862.5 22 900.0 12 Q 937.5 2 975.0 12 Q 1012.5 22 1050.0 12 Q 1087.5 2 1125.0 12 Q 1162.5 22 1200.0 12 Q 1237.5 2 1275.0 12 Q 1312.5 22 1350.0 12" fill="none" stroke="#bd6b4a" stroke-width="1" vector-effect="non-scaling-stroke"></path></svg>
+      <svg class="wave" viewBox="0 0 1200 24" preserveAspectRatio="xMinYMid slice" aria-hidden="true" style="flex: 1 1 auto; min-width: 0; width: 100%; height: 24px; overflow: hidden"><path d="M-150 12 Q -112.5 2 -75.0 12 Q -37.5 22 0.0 12 Q 37.5 2 75.0 12 Q 112.5 22 150.0 12 Q 187.5 2 225.0 12 Q 262.5 22 300.0 12 Q 337.5 2 375.0 12 Q 412.5 22 450.0 12 Q 487.5 2 525.0 12 Q 562.5 22 600.0 12 Q 637.5 2 675.0 12 Q 712.5 22 750.0 12 Q 787.5 2 825.0 12 Q 862.5 22 900.0 12 Q 937.5 2 975.0 12 Q 1012.5 22 1050.0 12 Q 1087.5 2 1125.0 12 Q 1162.5 22 1200.0 12 Q 1237.5 2 1275.0 12 Q 1312.5 22 1350.0 12" fill="none" stroke="#bd6b4a" stroke-width="1" vector-effect="non-scaling-stroke"></path></svg>
       <span>2026</span>
     </a>
   </section>
@@ -423,7 +433,7 @@ a:hover{color:#222222;text-decoration:none}
           <h3 style="margin: 0; font-size: 16px; line-height: 1.4; font-weight: 700; word-break: keep-all">용천동굴을 만나다</h3>
           <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #d4d4d4">다큐멘터리 · 촬영</p>
         </a>
-        <a class="work-card" data-group="g2" href="https://www.youtube.com/watch?v=dqzae6vhbkM" target="_blank" rel="noopener" aria-label="MBC 다큐멘터리 「시대를 이끈 선각자 고수선」 — 유튜브에서 보기" style="display: flex; flex-direction: column; gap: 10px; color: #ffffff">
+        <a class="work-card" data-group="g2" href="https://www.youtube.com/watch?v=dqzae6vhbkM&amp;t=238s" target="_blank" rel="noopener" aria-label="MBC 다큐멘터리 「시대를 이끈 선각자 고수선」 — 유튜브에서 보기" style="display: flex; flex-direction: column; gap: 10px; color: #ffffff">
           <div class="thumb" style="position: relative; aspect-ratio: 16 / 9; overflow: hidden; background-color: #161616; background-image: url('https://i.ytimg.com/vi/dqzae6vhbkM/hqdefault.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center">
             <svg class="play" width="44" height="44" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(0, 0, 0, 0.45)" stroke="#ffffff" stroke-width="1.5"></circle><path d="M27 21 L44 32 L27 43 Z" fill="#ffffff"></path></svg>
           </div>
@@ -441,7 +451,7 @@ a:hover{color:#222222;text-decoration:none}
         </a>
         <div class="work-card is-locked" data-group="g3" style="display: flex; flex-direction: column; gap: 10px; color: #ffffff">
           <div class="thumb" style="position: relative; aspect-ratio: 16 / 9; overflow: hidden; background-color: #161616; background-image: url('media/works/secure-1.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center">
-            <div class="lock" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 12px; text-align: center; font-size: 13px; line-height: 1.5; font-weight: 500; color: #ffffff; word-break: keep-all"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 11 H19 V20.5 H5 Z M8 11 V7.5 a4 4 0 0 1 8 0 V11"></path></svg><span>보안 이슈로 공개 불가</span></div>
+            <div class="lock" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 12px; text-align: center; font-size: 13px; line-height: 1.5; font-weight: 500; color: #ffffff; word-break: keep-all"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 11 H19 V20.5 H5 Z M8 11 V7.5 a4 4 0 0 1 8 0 V11"></path></svg><span>사내 비공개 영상</span></div>
           </div>
           <div style="display: flex; flex-wrap: wrap; align-items: center; font-size: 13px; font-weight: 700"><span>LG전자</span></div>
           <h3 style="margin: 0; font-size: 16px; line-height: 1.4; font-weight: 700; word-break: keep-all">HE DX Tech Fair</h3>
@@ -449,7 +459,7 @@ a:hover{color:#222222;text-decoration:none}
         </div>
         <div class="work-card is-locked" data-group="g3" style="display: flex; flex-direction: column; gap: 10px; color: #ffffff">
           <div class="thumb" style="position: relative; aspect-ratio: 16 / 9; overflow: hidden; background-color: #161616; background-image: url('media/works/secure-2.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center">
-            <div class="lock" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 12px; text-align: center; font-size: 13px; line-height: 1.5; font-weight: 500; color: #ffffff; word-break: keep-all"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 11 H19 V20.5 H5 Z M8 11 V7.5 a4 4 0 0 1 8 0 V11"></path></svg><span>보안 이슈로 공개 불가</span></div>
+            <div class="lock" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 12px; text-align: center; font-size: 13px; line-height: 1.5; font-weight: 500; color: #ffffff; word-break: keep-all"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 11 H19 V20.5 H5 Z M8 11 V7.5 a4 4 0 0 1 8 0 V11"></path></svg><span>사내 비공개 영상</span></div>
           </div>
           <div style="display: flex; flex-wrap: wrap; align-items: center; font-size: 13px; font-weight: 700"><span>LG전자</span></div>
           <h3 style="margin: 0; font-size: 16px; line-height: 1.4; font-weight: 700; word-break: keep-all">2024 HE 제품체험 로드쇼</h3>
@@ -457,7 +467,7 @@ a:hover{color:#222222;text-decoration:none}
         </div>
         <div class="work-card is-locked" data-group="g3" style="display: flex; flex-direction: column; gap: 10px; color: #ffffff">
           <div class="thumb" style="position: relative; aspect-ratio: 16 / 9; overflow: hidden; background-color: #161616; background-image: url('media/works/secure-3.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center">
-            <div class="lock" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 12px; text-align: center; font-size: 13px; line-height: 1.5; font-weight: 500; color: #ffffff; word-break: keep-all"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 11 H19 V20.5 H5 Z M8 11 V7.5 a4 4 0 0 1 8 0 V11"></path></svg><span>보안 이슈로 공개 불가</span></div>
+            <div class="lock" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 12px; text-align: center; font-size: 13px; line-height: 1.5; font-weight: 500; color: #ffffff; word-break: keep-all"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 11 H19 V20.5 H5 Z M8 11 V7.5 a4 4 0 0 1 8 0 V11"></path></svg><span>사내 비공개 영상</span></div>
           </div>
           <div style="display: flex; flex-wrap: wrap; align-items: center; font-size: 13px; font-weight: 700"><span>LG전자</span></div>
           <h3 style="margin: 0; font-size: 16px; line-height: 1.4; font-weight: 700; word-break: keep-all">HE본부 일하는 방식의 변화 — TART 편</h3>
@@ -465,7 +475,7 @@ a:hover{color:#222222;text-decoration:none}
         </div>
         <div class="work-card is-locked" data-group="g3" style="display: flex; flex-direction: column; gap: 10px; color: #ffffff">
           <div class="thumb" style="position: relative; aspect-ratio: 16 / 9; overflow: hidden; background-color: #161616; background-image: url('media/works/secure-4.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center">
-            <div class="lock" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 12px; text-align: center; font-size: 13px; line-height: 1.5; font-weight: 500; color: #ffffff; word-break: keep-all"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 11 H19 V20.5 H5 Z M8 11 V7.5 a4 4 0 0 1 8 0 V11"></path></svg><span>보안 이슈로 공개 불가</span></div>
+            <div class="lock" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 12px; text-align: center; font-size: 13px; line-height: 1.5; font-weight: 500; color: #ffffff; word-break: keep-all"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 11 H19 V20.5 H5 Z M8 11 V7.5 a4 4 0 0 1 8 0 V11"></path></svg><span>사내 비공개 영상</span></div>
           </div>
           <div style="display: flex; flex-wrap: wrap; align-items: center; font-size: 13px; font-weight: 700"><span>LG전자</span></div>
           <h3 style="margin: 0; font-size: 16px; line-height: 1.4; font-weight: 700; word-break: keep-all">락희뉴스 — Global PM회의</h3>
@@ -473,7 +483,7 @@ a:hover{color:#222222;text-decoration:none}
         </div>
         <div class="work-card is-locked" data-group="g3" style="display: flex; flex-direction: column; gap: 10px; color: #ffffff">
           <div class="thumb" style="position: relative; aspect-ratio: 16 / 9; overflow: hidden; background-color: #161616; background-image: url('media/works/secure-5.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center">
-            <div class="lock" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 12px; text-align: center; font-size: 13px; line-height: 1.5; font-weight: 500; color: #ffffff; word-break: keep-all"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 11 H19 V20.5 H5 Z M8 11 V7.5 a4 4 0 0 1 8 0 V11"></path></svg><span>보안 이슈로 공개 불가</span></div>
+            <div class="lock" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 12px; text-align: center; font-size: 13px; line-height: 1.5; font-weight: 500; color: #ffffff; word-break: keep-all"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 11 H19 V20.5 H5 Z M8 11 V7.5 a4 4 0 0 1 8 0 V11"></path></svg><span>사내 비공개 영상</span></div>
           </div>
           <div style="display: flex; flex-wrap: wrap; align-items: center; font-size: 13px; font-weight: 700"><span>LG전자</span></div>
           <h3 style="margin: 0; font-size: 16px; line-height: 1.4; font-weight: 700; word-break: keep-all">풍문으로 들었소</h3>
@@ -633,7 +643,7 @@ a:hover{color:#222222;text-decoration:none}
       <div class="ct-list">
         <div class="ct-row">
           <a class="mail-link" href="mailto:seonghoon.work@gmail.com">seonghoon.work@gmail.com</a>
-          <a class="more-btn" href="media/byun-sunghoon-portfolio.pdf?v=6" download="변성훈_포트폴리오.pdf" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 8px 18px; border: 1px solid #9c9c9c; color: #ffffff; font-size: 14px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2.5 V13 M5.5 8.8 L10 13.3 L14.5 8.8 M3 17 H17"></path></svg>PDF 다운로드</a>
+          <a class="more-btn" href="media/byun-sunghoon-portfolio.pdf?v=7" download="변성훈_포트폴리오.pdf" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 8px 18px; border: 1px solid #9c9c9c; color: #ffffff; font-size: 14px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2.5 V13 M5.5 8.8 L10 13.3 L14.5 8.8 M3 17 H17"></path></svg>PDF 다운로드</a>
         </div>
       </div>
       <p style="margin: 0; font-family: Dotum, '돋움', 'Noto Sans KR', sans-serif; font-size: 12px; line-height: 1.5; color: #9c9c9c">© 2026 변성훈. All rights reserved.</p>
@@ -818,7 +828,7 @@ var ctx = {};
   if (ctx._btBox) { ctx._btBox.addEventListener('mouseenter', ctx._btIn); ctx._btBox.addEventListener('mouseleave', ctx._btOut); }
   var WD = {
     kana: { cat: '뮤직비디오', src: '졸업작품', title: 'KANA — 섬', yt: 'YaS-KJiF6wA', period: '3주', roles: ['콘텐츠 기획 · 구성안 제작 · 인터뷰 섭외, 촬영 일정 조율', '카메라 촬영 및 조명 세팅', '컷 편집, 모션 그래픽 제작 및 마스터링'], gear: 'Sony FX3', poster: 'media/works/kana-1.jpg', stills: ['media/works/kana-2.jpg', 'media/works/kana-3.jpg'] },
-    idol: { cat: '다큐멘터리', src: 'EBS 다큐프라임', title: '다큐프라임 「아이의 시간」 — 으랏차차! 씨름소년단', yt: 'oOehcOM3u1I', roles: ['촬영팀 (촬영보조)'], poster: 'media/works/ssireum.jpg' },
+    idol: { cat: '다큐멘터리', src: 'EBS 다큐프라임', title: '다큐프라임 「아이의 시간」 — 으랏차차! 씨름소년단', yt: 'oOehcOM3u1I', roles: ['촬영팀'], poster: 'media/works/ssireum.jpg' },
     jamboree: { cat: '사내 뉴스', src: 'LG전자', title: '락희뉴스 — 잼버리 지원', yt: '23_g4FpG6SA', roles: ['기획 · 촬영 · 편집'] },
     hertz: { cat: '댄스비디오', src: '프리랜서', title: '홀리뱅 헤르츠 — 크리스마스 블루', yt: 'x6hKNSbhov4', roles: ['촬영'], poster: 'media/works/hertz.jpg' }
   };
