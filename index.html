@@ -25,6 +25,19 @@ a:hover{color:#222222;text-decoration:none}
 .filter-chip[aria-pressed="true"] .cnt{color:#555555}
 [data-group][hidden]{display:none !important}
 .filter-chip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 15px;border:1px solid rgba(255,255,255,0.26);border-radius:0;background:transparent;color:#ffffff;font-family:inherit;font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer;transition:border-color .2s ease,background .2s ease,color .2s ease}
+.aw{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:center;color:#ffffff}
+.aw .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#161616 center/cover;display:flex;align-items:center;justify-content:center}
+.aw-loop{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block}
+.aw .play{position:relative}
+.aw-t{margin:8px 0 0;font-size:32px;line-height:1.3;font-weight:900;letter-spacing:-0.02em;word-break:keep-all}
+.aw-d{margin:16px 0 0;font-size:16px;line-height:1.7;color:#d4d4d4;word-break:keep-all}
+.aw-dl{margin:32px 0 0;border-bottom:1px solid rgba(255,255,255,0.18)}
+.aw-dl>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid rgba(255,255,255,0.18);font-size:15px;line-height:1.55}
+.aw-dl dt{color:#9c9c9c;font-weight:700}.aw-dl dd{margin:0;word-break:keep-all}
+.aw-cuts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.aw-cuts img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;filter:brightness(0.82);transition:filter .3s ease}
+.work-card.aw:hover .aw-cuts img{filter:brightness(1)}
+@media (max-width:899px){.aw{grid-template-columns:minmax(0,1fr);gap:24px}.aw-cuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.aw-t{font-size:26px}.aw-dl{margin-top:24px}}
 .mw-wrap{display:flex;flex-direction:column;align-items:center}
 .mw{width:100%;overflow:hidden;overflow-anchor:none}
 .mw[hidden]{display:none}
@@ -633,17 +646,48 @@ a:hover{color:#222222;text-decoration:none}
     </div>
   </section>
 
+  <section id="ai" data-slide="" aria-label="AI 작업물" style="border-top: 1px solid #9c9c9c">
+    <div style="width: 100%; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 100px 24px; display: flex; flex-direction: column; gap: 46px">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.24em; color: #d4d4d4"><span aria-hidden="true" style="display: block; width: 24px; height: 1px; background: #bd6b4a"></span>03 / AI WORKS</p>
+        <h2 style="margin: 0; font-size: 40px; line-height: 1.3; font-weight: 900; letter-spacing: -0.02em; word-break: keep-all">AI 작업물</h2>
+      </div>
+      <a class="work-card aw" data-work="onething" href="https://www.youtube.com/watch?v=tWO1Y3NGeCA" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="하나를 제대로 하는 것 — 상세 정보 보기">
+        <div class="thumb" style="background-image: url('media/works/onething-main.jpg')">
+          <video class="aw-loop" src="media/works/onething-loop.mp4" poster="media/works/onething-main.jpg" muted="" loop="" playsinline="" preload="none" tabindex="-1" aria-hidden="true"></video>
+          <svg class="play" width="76" height="76" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(0, 0, 0, 0.45)" stroke="#ffffff" stroke-width="1.5"></circle><path d="M27 21 L44 32 L27 43 Z" fill="#ffffff"></path></svg>
+        </div>
+        <div>
+          <div style="font-size: 14px; font-weight: 700">풀 AI 영상</div>
+          <h3 class="aw-t">하나를 제대로 하는 것</h3>
+          <p class="aw-d">모든 걸 잘해야 한다는 시대에, 하나라도 제대로 해내는 것의 가치를 이야기하는 브랜드 광고.</p>
+          <dl class="aw-dl">
+            <div><dt>담당 업무</dt><dd>기획 · AI 영상 제작 · 편집</dd></div>
+            <div><dt>출품</dt><dd>2026 대한민국 AI 콘텐츠 페스티벌</dd></div>
+            <div><dt>길이</dt><dd>30초</dd></div>
+          </dl>
+        </div>
+        <div class="aw-cuts">
+          <img src="media/works/onething-1.jpg" alt="캔버스 앞에 앉은 화가" width="960" height="540" loading="lazy">
+          <img src="media/works/onething-2.jpg" alt="안경을 고쳐 쓰는 개발자" width="960" height="540" loading="lazy">
+          <img src="media/works/onething-3.jpg" alt="양쪽에서 부딪히는 튀김가루" width="960" height="540" loading="lazy">
+          <img src="media/works/onething-4.jpg" alt="갓 튀긴 닭다리" width="960" height="540" loading="lazy">
+        </div>
+      </a>
+    </div>
+  </section>
+
   <section id="contact" data-slide="" class="inv" style="flex: 1 0 auto; background: #0b0b0b; color: #ffffff">
     <div style="width: 100%; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 100px 24px 60px; display: flex; flex-direction: column; gap: 46px">
       <div style="display: flex; flex-direction: column; gap: 14px">
-        <p style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.24em; color: #d4d4d4"><span aria-hidden="true" style="display: block; width: 24px; height: 1px; background: #bd6b4a"></span>03 / CONTACT</p>
+        <p style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.24em; color: #d4d4d4"><span aria-hidden="true" style="display: block; width: 24px; height: 1px; background: #bd6b4a"></span>04 / CONTACT</p>
         <h2 style="margin: 0; font-size: clamp(34px, 5vw, 56px); line-height: 1.25; font-weight: 900; letter-spacing: -0.03em; word-break: keep-all">다음 영상, 함께 만들어요.</h2>
         <p style="margin: 0; font-size: 16px; line-height: 1.75; color: #d4d4d4; word-break: keep-all">채용과 영상 제작 문의 모두 메일로 편하게 보내주세요.</p>
       </div>
       <div class="ct-list">
         <div class="ct-row">
           <a class="mail-link" href="mailto:seonghoon.work@gmail.com">seonghoon.work@gmail.com</a>
-          <a class="more-btn" href="media/byun-sunghoon-portfolio.pdf?v=8" download="변성훈_포트폴리오.pdf" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 8px 18px; border: 1px solid #9c9c9c; color: #ffffff; font-size: 14px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2.5 V13 M5.5 8.8 L10 13.3 L14.5 8.8 M3 17 H17"></path></svg>PDF 다운로드</a>
+          <a class="more-btn" href="media/byun-sunghoon-portfolio.pdf?v=9" download="변성훈_포트폴리오.pdf" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 8px 18px; border: 1px solid #9c9c9c; color: #ffffff; font-size: 14px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2.5 V13 M5.5 8.8 L10 13.3 L14.5 8.8 M3 17 H17"></path></svg>PDF 다운로드</a>
         </div>
       </div>
       <p style="margin: 0; font-family: Dotum, '돋움', 'Noto Sans KR', sans-serif; font-size: 12px; line-height: 1.5; color: #9c9c9c">© 2026 변성훈. All rights reserved.</p>
@@ -655,6 +699,7 @@ a:hover{color:#222222;text-decoration:none}
   <nav aria-label="주요 메뉴" class="inv side-nav" style="position: fixed; right: 20px; bottom: 20px; z-index: 40; display: flex; flex-direction: column; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.2)">
     <a href="#about" aria-label="About" data-label="About" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 30px; box-sizing: border-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"></path></svg></a>
     <a href="#works" aria-label="Works" data-label="Works" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 30px; box-sizing: border-box; border-top: 1px solid rgba(255, 255, 255, 0.18)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"></rect><path d="M10 9.2 L15 12 L10 14.8 Z" fill="currentColor" stroke="none"></path></svg></a>
+    <a href="#ai" aria-label="AI Works" data-label="AI Works" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 30px; box-sizing: border-box; border-top: 1px solid rgba(255, 255, 255, 0.18)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 L14.2 9.8 L21 12 L14.2 14.2 L12 21 L9.8 14.2 L3 12 L9.8 9.8 Z"></path></svg></a>
     <a href="#contact" aria-label="Contact" data-label="Contact" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 30px; box-sizing: border-box; border-top: 1px solid rgba(255, 255, 255, 0.18)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13"></rect><path d="M3.5 6.5 L12 13 L20.5 6.5"></path></svg></a>
   </nav>
 
@@ -760,7 +805,7 @@ var ctx = {};
   document.addEventListener('keydown', ctx._onKey);
   window.addEventListener('scroll', ctx._onScroll, { passive: true });
   ctx._onSpy = function () {
-    var ids = ['about', 'works', 'contact'], line = window.innerHeight * 0.4, cur = '';
+    var ids = ['about', 'works', 'ai', 'contact'], line = window.innerHeight * 0.4, cur = '';
     for (var i = 0; i < ids.length; i++) { var el = document.getElementById(ids[i]); if (el && el.getBoundingClientRect().top <= line) cur = ids[i]; }
     var sc = document.scrollingElement || document.documentElement;
     if (cur && sc.scrollTop >= sc.scrollHeight - window.innerHeight - 4) cur = ids[ids.length - 1];
@@ -769,6 +814,14 @@ var ctx = {};
   };
   window.addEventListener('scroll', ctx._onSpy, { passive: true });
   ctx._onSpy();
+  var loopEl = document.querySelector('.aw-loop');
+  if (loopEl && !reduce && window.IntersectionObserver) {
+    loopEl.muted = true;
+    ctx._loopIO = new IntersectionObserver(function (es) {
+      if (es[es.length - 1].isIntersecting) { var pr = loopEl.play(); if (pr && pr.catch) pr.catch(function () {}); } else loopEl.pause();
+    }, { threshold: 0.3 });
+    ctx._loopIO.observe(loopEl);
+  }
   document.addEventListener('click', ctx._onClick);
   var mwAnim = null;
   var applyFilter = function (k, soft) {
@@ -830,7 +883,8 @@ var ctx = {};
     kana: { cat: '뮤직비디오', src: '졸업작품', title: 'KANA — 섬', yt: 'YaS-KJiF6wA', period: '3주', roles: ['콘텐츠 기획 · 구성안 제작 · 인터뷰 섭외, 촬영 일정 조율', '카메라 촬영 및 조명 세팅', '컷 편집, 모션 그래픽 제작 및 마스터링'], gear: 'Sony FX3', poster: 'media/works/kana-1.jpg', stills: ['media/works/kana-2.jpg', 'media/works/kana-3.jpg'] },
     idol: { cat: '다큐멘터리', src: 'EBS 다큐프라임', title: '다큐프라임 「아이의 시간」 — 으랏차차! 씨름소년단', yt: 'oOehcOM3u1I', roles: ['촬영팀'], poster: 'media/works/ssireum.jpg' },
     jamboree: { cat: '사내 뉴스', src: 'LG전자', title: '락희뉴스 — 잼버리 지원', yt: '23_g4FpG6SA', roles: ['기획 · 촬영 · 편집'] },
-    hertz: { cat: '댄스비디오', src: '프리랜서', title: '홀리뱅 헤르츠 — 크리스마스 블루', yt: 'x6hKNSbhov4', roles: ['촬영'], poster: 'media/works/hertz.jpg' }
+    hertz: { cat: '댄스비디오', src: '프리랜서', title: '홀리뱅 헤르츠 — 크리스마스 블루', yt: 'x6hKNSbhov4', roles: ['촬영'], poster: 'media/works/hertz.jpg' },
+    onething: { cat: '풀 AI 영상', src: '2026 대한민국 AI 콘텐츠 페스티벌 출품작', title: '하나를 제대로 하는 것', yt: 'tWO1Y3NGeCA', roles: ['기획', 'AI 영상 제작', '편집'], poster: 'media/works/onething-main.jpg', stills: ['media/works/onething-1.jpg', 'media/works/onething-4.jpg'] }
   };
   var h = function (tag, attrs, kids) {
     var el = document.createElement(tag), k;
